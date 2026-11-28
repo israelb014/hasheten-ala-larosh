@@ -1,0 +1,95 @@
+{
+  "name": "hasheten-ala-larosh",
+  "version": "1.0.0",
+  "description": "אפליקציית מדבקות לגמילה מחיתולים",
+  "author": "IB Fix",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "homepage": "https://israelb014.github.io/hasheten-ala-larosh/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/israelb014/hasheten-ala-larosh.git"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "shots": "node scripts/shots.mjs",
+    "icons": "node scripts/icons.mjs",
+    "cap:sync": "cap sync android",
+    "electron:dev": "electron .",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/app": "^6.0.3",
+    "@capacitor/cli": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "@capacitor/filesystem": "^6.0.4",
+    "@capacitor/local-notifications": "^6.1.3",
+    "@capacitor/share": "^6.0.4",
+    "@fontsource/rubik": "^5.3.0",
+    "@hebcal/core": "^5.10.1",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "playwright-core": "^1.48.2",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vite-plugin-pwa": "^0.21.2",
+    "vitest": "^2.1.9"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "build": {
+    "appId": "com.ibfix.hasheten",
+    "productName": "Hasheten Ala Larosh",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "israelb014",
+        "repo": "hasheten-ala-larosh"
+      }
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "hasheten-ala-larosh-${version}-portable.exe"
+    },
+    "nsis": {
+      "artifactName": "hasheten-ala-larosh-${version}-setup.exe",
+      "shortcutName": "השתן עלה לראש",
+      "oneClick": true,
+      "perMachine": false
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Education",
+      "icon": "build/icon.png",
+      "artifactName": "hasheten-ala-larosh-${version}.AppImage",
+      "desktop": {
+        "Name": "השתן עלה לראש"
+      }
+    }
+  }
+}
