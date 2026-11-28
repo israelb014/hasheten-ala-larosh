@@ -121,8 +121,13 @@ jobs:
     needs: [pages, android, linux, windows]
     runs-on: ubuntu-latest
     steps:
+      # Only the app files (not the Pages artifact)
       - uses: actions/download-artifact@v4
-        with: { path: artifacts, merge-multiple: true }
+        with: { name: android, path: artifacts }
+      - uses: actions/download-artifact@v4
+        with: { name: linux, path: artifacts }
+      - uses: actions/download-artifact@v4
+        with: { name: windows, path: artifacts }
       - run: ls -la artifacts
       - name: Create release
         env:
