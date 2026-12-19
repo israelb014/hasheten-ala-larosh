@@ -5,3 +5,11 @@ release
 *.keystore
 *.jks
 .DS_Store
+# security audit: secrets, keys, local databases
+.env
+.env.*
+*.pem
+*.p12
+keystore.properties
+*.db
+*.sqlite
